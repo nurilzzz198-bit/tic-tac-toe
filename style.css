@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap");
+
+:root {
+  --bg: #eaf2fb;
+  --surface: #ffffff;
+  --ink: #1d2b44;
+  --line: #a9bdd8;
+  --hover: #dbe8f7;
+  --x: #d63447;
+  --o: #2460c4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Fredoka", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button { font-family: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 1rem 5.5rem;
+}
+
+.container::before {
+  content: "Tic-tac-toe";
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-weight: 600;
+}
+
+/* Pop-up pilih tanda */
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(8 16 32 / 0.6);
+}
+
+.pop-up {
+  position: relative;
+  width: min(100%, 22rem);
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 20px;
+}
+
+.select-mark {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.select-mark button {
+  aspect-ratio: 1;
+  font-size: clamp(3rem, 18vw, 5rem);
+  font-weight: 600;
+  color: #fff;
+  border-radius: 14px;
+  transition: transform 0.15s ease-out;
+}
+
+.select-mark [data-mark="X"] { background: var(--x); }
+.select-mark [data-mark="O"] { background: var(--o); }
+.select-mark button:hover { transform: translateY(-3px); }
+
+/* Papan permainan berbentuk tanda # */
+#root {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  width: max(13rem, min(100%, 24rem, calc(100dvh - 11rem)));
+  background: var(--line);
+  container-type: inline-size;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  font-size: 20cqi;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cell:empty:hover { background: var(--hover); }
+.cell:not(:empty) { cursor: default; animation: pop 0.18s ease-out; }
+
+@keyframes pop { from { font-size: 10cqi; } }
+
+/* Skor dan tombol ulang, di bawah layar agar papan tidak bergeser */
+.action-btn {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.25rem 1.25rem;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+.score h1 { font-size: 1rem; font-weight: 400; }
+.score h2 { font-size: 1.75rem; line-height: 1.1; }
+.score h2::before { display: block; font-size: 0.8rem; font-weight: 400; }
+#playerScore::before { content: "Kamu"; }
+#comScore::before { content: "Komputer"; }
+
+#resetBtn {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.1rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

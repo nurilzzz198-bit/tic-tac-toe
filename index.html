@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <title>tictactoe</title>
+  </head>
+  <link rel="stylesheet" href="style.css">
+  <body>
+    <div class="container">
+      <div class="wrap">
+        <div class="overlay"></div>
+        <section class="pop-up">
+          <h2>Select Mark</h2>
+          <div class="select-mark" id="selectMark">
+            <button data-mark="X">X</button>
+            <button data-mark="O">O</button>
+          </div>
+        </section>
+      </div>
+      <div class="action-btn">
+        <div class="score">
+          <h2 id="playerScore">1</h2>
+          <h1>vs</h1>
+          <h2 id="comScore">2</h2>
+        </div>
+        <button id="resetBtn">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+      </div>
+      <div id="root"></div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
